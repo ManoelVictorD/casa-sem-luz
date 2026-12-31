@@ -5,7 +5,7 @@ Código, dados versionados em `data/` e a confiança de quem usa a demonstraçã
 
 ## Ameaças e controles
 - Entrada hostil nos campos: núcleo valida, limita tamanho e nunca monta HTML com dado externo.
-- Cópia indevida do repositório: canário A49 http://canarytokens.com/traffic/l3aey66jbxw1xafaw26fmmxw1/post.jsp plantado aqui e no README, nunca acessado pela equipe.
+- Cópia indevida do repositório: canário A49 https://canarytokens.com/traffic/l3aey66jbxw1xafaw26fmmxw1/post.jsp plantado aqui e no README, nunca acessado pela equipe.
 - Segredo vazado: secret scanning, push protection e gitleaks no CI.
 - Dependência comprometida: zero dependência de runtime, Actions fixadas por SHA, Dependabot semanal.
 - Dado vencido apresentado como atual: frescor com validade e workflow que reprova ao vencer.

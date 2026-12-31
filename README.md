@@ -25,7 +25,7 @@ Fatos, fonte e data em `data/fonte.json`, atualizado em 31/12/2026 e válido at�
 
 ## Segurança
 
-Veja `SECURITY.md` e `THREAT-MODEL.md`. Canário de detecção A49 plantado neste repositório: http://canarytokens.com/traffic/l3aey66jbxw1xafaw26fmmxw1/post.jsp (não acesse; é tripwire de detecção de cópia indevida).
+Veja `SECURITY.md` e `THREAT-MODEL.md`. Canário de detecção A49 plantado neste repositório: https://canarytokens.com/traffic/l3aey66jbxw1xafaw26fmmxw1/post.jsp (não acesse; é tripwire de detecção de cópia indevida).
 
 ## Licença
 
