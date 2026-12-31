@@ -1,0 +1,4 @@
+# Casa sem luz
+
+Jogo de decisões para atravessar um apagão em casa com segurança: geladeira, remédio, escada, vela e celular, com placar e explicação de cada escolha.
+Fonte e recorte em data/fonte.json. Licença MIT.
