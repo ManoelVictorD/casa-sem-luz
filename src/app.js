@@ -35,6 +35,7 @@ function campo(c) {
   wrap.append(el);
   return wrap;
 }
+form.replaceChildren(); // formulario pre-renderizado no HTML (CLS): substitui por identico, sem salto
 for (const c of CONFIG.campos) form.append(campo(c));
 const btn = document.createElement("button");
 btn.type = "submit";
