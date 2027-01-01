@@ -29,7 +29,7 @@
     "gate-visual": "node scripts/gate-visual.mjs"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/core": "10.2.0",
     "axe-core": "4.14.1",
     "pixelmatch": "8.0.0",
     "playwright-core": "1.66.0",
