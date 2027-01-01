@@ -1,3 +1,5 @@
+# CI do Casa sem luz: qualidade, gate visual e supply chain.
+# Actions fixadas por SHA; lockfile em .github/workflows/actions.lock.
 name: CI
 on: [push, pull_request, workflow_dispatch]
 permissions: {contents: read}
@@ -8,17 +10,113 @@ jobs:
   qualidade:
     name: qualidade
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0, cache: npm}
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - run: npm run contrato-dados
+      - run: npm run check:frescor
+      - run: npm run fuzz
+      - run: npm run perf-budget
+      - run: npm run design-lint
+      - run: npm run build
+  gate-visual:
+    name: gate-visual (console-check, axe, visual)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0, cache: npm}
+      - run: npm ci --ignore-scripts
+      - name: Confirmar Chrome pre-instalado no runner
+        run: |
+          command -v google-chrome || command -v chromium || { echo "Chrome nao encontrado"; exit 1; }
+      - run: npm run build
+      - name: Servir o build
+        run: |
+          nohup node scripts/serve.mjs dist 4173 > /tmp/serve.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null --max-time 2 http://127.0.0.1:4173/; then echo "servidor no ar"; exit 0; fi
+            sleep 1
+          done
+          echo "servidor nao subiu"; cat /tmp/serve.log; exit 1
+      - name: Gate visual (console-check, axe, regressao visual)
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+          APP_URL: http://127.0.0.1:4173/
+        run: npm run gate-visual
+      - name: Publicar diff visual em caso de falha
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: diff-visual
+          path: tests/visual/diff-*.png
+          if-no-files-found: ignore
+          retention-days: 30
+  audit:
+    name: auditoria de dependencias
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with: {persist-credentials: false}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with: {node-version: 24.24.0}
-      - run: npm test
-      - run: npm run lint
-      - run: npm run check:frescor
-      - run: npm run fuzz
-      - run: npm run perf-budget
-      - run: npm run links
-      - run: npm run design-lint
-      - run: python3 -m compileall -q scripts src 2>/dev/null || true
+        with: {node-version: 24.24.0, cache: npm}
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+  sbom:
+    name: SBOM CycloneDX
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0, cache: npm}
+      - run: npm ci --ignore-scripts
+      - name: Gerar SBOM (CycloneDX)
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          retention-days: 90
+  socket:
+    name: Socket.dev (firewall de dependencias)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0, cache: npm}
+      - name: Socket Firewall (free)
+        uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall-free
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Instalar dependencias sob o firewall
+        run: sfw npm ci --ignore-scripts
+  lockfile:
+    name: Verificar actions.lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - name: Instalar gh actions-lock
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verificar lockfile
+        run: gh actions-lock --verify
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

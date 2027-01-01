@@ -1,1 +1,9 @@
+# Quem revisa o que neste jogo: workflows e caminhos de agente/IDE
+# sao superficie de seguranca (baseline A70) e passam pelo dono.
+/.github/workflows/ @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/.github/actions/ @ManoelVictorD
 * @ManoelVictorD

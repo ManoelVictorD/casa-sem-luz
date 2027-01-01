@@ -13,7 +13,10 @@ Média de unidades sem luz em dezembro de 2026 passou de 242 mil por dia, alta d
 Abra a demonstração em https://manoelvictord.github.io/casa-sem-luz/ ou rode localmente:
 
 ```bash
+npm ci --ignore-scripts
 npm test
+npm run test:coverage
+npm run typecheck
 npm run build
 ```
 
@@ -30,3 +33,12 @@ Veja `SECURITY.md` e `THREAT-MODEL.md`. Canário de detecção A49 plantado nest
 ## Licença
 
 MIT.
+
+## Verificacao
+
+Coverage com threshold 100/100/100 no nucleo, mutacao Stryker com
+break, typecheck checkJs, contrato de dados, console silencioso,
+axe-core e regressao visual em 3 viewports, links integros com
+injecao de falha de rede, ZAP semanal e uptime horario. Matriz
+completa em docs/MATRIZ-TESTES.md e vereditos em
+docs/AUDITORIA-ESPECIALIZADA.md e docs/ESPECIALISTAS.md.

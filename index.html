@@ -6,7 +6,7 @@
 <body class="layout-palco">
 <header class="hero"><span class="selo">Jogos - lote 29/12/2026</span><h1>Casa sem luz</h1><p>Jogo de decisões para atravessar um apagão em casa com segurança: geladeira, remédio, escada, vela e celular, com placar e explicação de cada escolha.</p></header>
 <main><section class="card"><h2>Use agora</h2><p id="estado" role="status">Preencha e análise. Tudo roda no seu aparelho, sem enviar dado para servidor.</p>
-<form id="form"></form><button id="exportar" class="sec" type="button">Exportar resultado em JSON</button><button id="limpar" class="sec" type="button">Apagar histórico local</button></section>
-<section id="resultado" class="card"><h2>Resultado</h2><p>A análise aparece aqui, com explicação em linguagem simples e próximos passos.</p></section>
+<form id="form" novalidate></form><button id="exportar" class="sec" type="button">Exportar resultado em JSON</button><button id="limpar" class="sec" type="button">Apagar histórico local</button></section>
+<section id="resultado" class="card" data-estado="vazio" aria-live="polite"><h2>Resultado</h2><p class="estado-vazio">Nenhuma cena jogada ainda. Escolha uma cena e uma decisão para ver o placar e a explicação aqui.</p></section>
 <section class="card"><h2>Por que existe</h2><p>Média de unidades sem luz em dezembro de 2026 passou de 242 mil por dia, alta de 153% sobre dezembro de 2025, com mais de 320 mil na noite de Natal e espera média de sete horas por ocorrência, segundo a Aneel (nota do painel, análise de mercado de 27/12/2026).</p><p>Fonte e data declaradas em <a href="data/fonte.json">data/fonte.json</a>. Recorte honesto: o que a fonte não pública aparece como não publicado ou null, nunca como zero inventado. Ferramenta educativa, não substitui orientação profissional da área.</p></section>
 </main><footer>casa-sem-luz - código aberto MIT - feito no Brasil</footer><script type="module" src="src/app.js"></script></body></html>

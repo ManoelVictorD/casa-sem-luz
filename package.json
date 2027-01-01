@@ -6,17 +6,34 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=24.24.0"
   },
   "scripts": {
-    "test": "node --test tests/core.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/contrato-dados.test.mjs tests/estados-ui.test.mjs",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/core.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test tests/core.test.mjs tests/contrato-dados.test.mjs tests/estados-ui.test.mjs",
+    "test:mutation": "stryker run",
+    "mutation": "stryker run",
+    "typecheck": "tsc --noEmit",
     "lint": "node scripts/lint.mjs",
     "check:frescor": "node scripts/check-frescor.mjs",
+    "contrato-dados": "node scripts/contrato-dados.mjs",
     "fuzz": "node scripts/fuzz.mjs",
     "perf-budget": "node scripts/perf-budget.mjs",
-    "links": "node scripts/verificar-links.mjs",
+    "links": "node scripts/check-links.mjs",
     "design-lint": "node scripts/design-lint.mjs",
     "build": "node scripts/build.mjs",
-    "mutation": "node scripts/mutation-check.mjs"
+    "serve": "node scripts/serve.mjs dist 4173",
+    "console-check": "node scripts/console-check.mjs",
+    "axe-check": "node scripts/axe-check.mjs",
+    "visual-check": "node scripts/visual-regression.mjs",
+    "gate-visual": "node scripts/gate-visual.mjs"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "10.1.1",
+    "axe-core": "4.14.1",
+    "pixelmatch": "8.0.0",
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3"
   }
 }
